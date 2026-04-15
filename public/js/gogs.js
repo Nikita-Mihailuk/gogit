@@ -1405,6 +1405,23 @@ $(document).ready(function() {
   csrf = $("meta[name=_csrf]").attr("content");
   suburl = $("meta[name=_suburl]").attr("content");
 
+  $(".gg-sidebar-toggle").on("click", function() {
+    var $chrome = $(".gg-chrome--app");
+    var open = !$chrome.hasClass("gg-sidebar-open");
+    $chrome.toggleClass("gg-sidebar-open", open);
+    $(this).attr("aria-expanded", open ? "true" : "false");
+  });
+  $(".gg-sidebar-backdrop").on("click", function() {
+    $(".gg-chrome--app").removeClass("gg-sidebar-open");
+    $(".gg-sidebar-toggle").attr("aria-expanded", "false");
+  });
+  $(window).on("resize", function() {
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      $(".gg-chrome--app").removeClass("gg-sidebar-open");
+      $(".gg-sidebar-toggle").attr("aria-expanded", "false");
+    }
+  });
+
   // Set cursor to the end of autofocus input string
   $("input[autofocus]").each(function() {
     $(this).val($(this).val());
@@ -1420,13 +1437,33 @@ $(document).ready(function() {
   });
 
   // Semantic UI modules.
-  $(".ui.dropdown").dropdown({
+  $(".ui.dropdown").not(".gg-sidebar .ui.dropdown").dropdown({
     forceSelection: false
   });
-  $(".jump.dropdown").dropdown({
+  $(".gg-sidebar .ui.dropdown").not(".jump.dropdown").dropdown({
+    forceSelection: false,
+    onShow: function() {
+      $(".gg-sidebar").first().addClass("gg-sidebar--open");
+    },
+    onHide: function() {
+      $(".gg-sidebar").first().removeClass("gg-sidebar--open");
+    }
+  });
+  $(".jump.dropdown").not(".gg-sidebar .jump.dropdown").dropdown({
     action: "select",
     onShow: function() {
       $(".poping.up").popup("hide");
+    }
+  });
+  $(".gg-sidebar .jump.dropdown").dropdown({
+    action: "select",
+    forceSelection: false,
+    onShow: function() {
+      $(".poping.up").popup("hide");
+      $(".gg-sidebar").first().addClass("gg-sidebar--open");
+    },
+    onHide: function() {
+      $(".gg-sidebar").first().removeClass("gg-sidebar--open");
     }
   });
   $(".slide.up.dropdown").dropdown({

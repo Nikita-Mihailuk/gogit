@@ -1,7 +1,12 @@
 .home {
 	padding-bottom: @footer-margin * 2;
 	.logo {
-		margin-bottom: 20px;
+		margin-bottom: 24px;
+		img {
+			max-width: min(100%, 560px);
+			height: auto;
+			filter: drop-shadow(0 12px 40px rgba(15, 23, 42, 0.2));
+		}
 	}
 	.hero {
 		h1 {
@@ -10,9 +15,12 @@
 		h2 {
 			margin-top: 0;
 			font-size: 2em;
+			color: @gg-ink;
+			font-weight: 600;
+			letter-spacing: -0.02em;
 		}
 		.octicon {
-			color: #d9453d;
+			color: @gg-accent;
 			font-size: 40px;
 			width: 50px;
 		}
@@ -21,13 +29,19 @@
 		}
 	}
 	p.large {
-		font-size: 16px
+		font-size: 16px;
+		line-height: 1.65;
+		color: #475569;
 	}
 	.stackable {
 		padding-top: 30px;
 	}
 	a {
-		color: #d9453d;
+		color: @gg-accent-hover;
+		font-weight: 500;
+		&:hover {
+			color: @gg-accent;
+		}
 	}
 }
 

@@ -1,11 +1,16 @@
 @footer-margin: 40px;
+@gg-accent: #0ea5e9;
+@gg-accent-hover: #0284c7;
+@gg-ink: #0f172a;
+@gg-page-bg: #f1f5f9;
 
 body:not(.full-width) {
-  font-family: "Helvetica Neue", "Microsoft YaHei", Arial, Helvetica, sans-serif !important;
-  background-color: #fff;
+  font-family: system-ui, "Segoe UI", "Helvetica Neue", "Microsoft YaHei", Arial, Helvetica,
+    sans-serif !important;
+  background-color: @gg-page-bg;
   overflow-y: scroll;
   overflow-x: auto;
-  min-width: 1020px;
+  min-width: 0;
 }
 .ui.container:not(.fluid) {
   width: 980px !important;
@@ -19,7 +24,8 @@ h5,
 .ui.menu,
 .ui.input input,
 .ui.button:not(.label) {
-  font-family: "Helvetica Neue", "Microsoft YaHei", Arial, Helvetica, sans-serif !important;
+  font-family: system-ui, "Segoe UI", "Helvetica Neue", "Microsoft YaHei", Arial, Helvetica,
+    sans-serif !important;
 }
 img {
   border-radius: 3px;
@@ -69,9 +75,9 @@ code {
   left: 0;
   width: 100%;
   &.light {
-    background-color: white;
-    border-bottom: 1px solid #dddddd;
-    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.04);
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.35);
   }
   .column .menu {
     margin-top: 0;
@@ -81,15 +87,29 @@ code {
     padding-right: 0;
   }
   .brand .ui.mini.image {
-    width: 30px;
+    width: 32px;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.35);
+  }
+  .top.menu > a.item:not(.dropdown),
+  .top.menu > .dropdown.item > .text {
+    color: rgba(248, 250, 252, 0.92) !important;
   }
   .top.menu a.item:hover,
   .top.menu .dropdown.item:hover,
   .top.menu .dropdown.item.active {
-    background-color: transparent;
+    background-color: rgba(255, 255, 255, 0.06) !important;
   }
   .top.menu a.item:hover {
-    color: rgba(0, 0, 0, 0.45);
+    color: #f8fafc !important;
+  }
+  .top.menu a.item.active {
+    color: #e0f2fe !important;
+    font-weight: 600;
+  }
+  .top.menu .octicon,
+  .top.menu .fa {
+    color: rgba(248, 250, 252, 0.92);
   }
   .top.menu .menu {
     z-index: 900;
@@ -358,17 +378,17 @@ code {
 footer {
   margin-top: @footer-margin+14px !important;
   height: @footer-margin;
-  background-color: white;
-  border-top: 1px solid #d6d6d6;
+  background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+  border-top: 1px solid #e2e8f0;
   clear: both;
   width: 100%;
-  color: #888888;
+  color: #64748b;
   .container {
     padding-top: 10px;
     .fa {
       width: 16px;
       text-align: center;
-      color: #428bca;
+      color: @gg-accent;
     }
     .links > * {
       border-left: 1px solid #d6d6d6;
@@ -431,6 +451,20 @@ footer {
   margin: 0;
   overflow: visible;
   clip: auto;
+}
+
+.ui.primary.button,
+.ui.primary.buttons .button {
+  background-color: @gg-accent !important;
+  color: #fff !important;
+}
+.ui.primary.button:hover,
+.ui.primary.buttons .button:hover {
+  background-color: @gg-accent-hover !important;
+}
+.ui.primary.button:focus,
+.ui.primary.buttons .button:focus {
+  background-color: @gg-accent-hover !important;
 }
 
 @media only screen and (max-width: 991px) and (min-width: 768px) {

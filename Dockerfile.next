@@ -8,7 +8,9 @@ RUN apk --no-cache --no-progress add --virtual \
 WORKDIR /gogs.io/gogs
 COPY . .
 
-RUN ./docker/build/install-task.sh
+RUN tr -d '\r' < docker/build/install-task.sh > /tmp/install-task.sh && \
+    mv /tmp/install-task.sh docker/build/install-task.sh && \
+    sh docker/build/install-task.sh
 RUN TAGS="cert pam" task build
 
 FROM alpine:3.23
@@ -34,7 +36,8 @@ ENV GOGS_CUSTOM=/data/gogs
 WORKDIR /app/gogs
 COPY --from=binarybuilder /gogs.io/gogs/.bin/gogs .
 COPY docker-next/start.sh .
-RUN chmod +x start.sh && \
+RUN tr -d '\r' < start.sh > /tmp/start.sh && mv /tmp/start.sh start.sh && \
+    chmod +x start.sh && \
     mkdir -p /data && \
     ln -s /data/git /home/git && \
     chown -R git:git /app/gogs /data

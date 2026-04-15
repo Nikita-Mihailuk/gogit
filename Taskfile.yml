@@ -60,9 +60,9 @@ tasks:
       - find . -name "*.DS_Store" -type f -delete
 
   less:
-    desc: Generate CSS from LESS files
+    desc: Generate CSS from LESS files (requires `lessc` on PATH, or use npx)
     cmds:
-      - lessc --clean-css --source-map "public/less/gogs.less" public/css/gogs.min.css
+      - npx --yes less@4.2.0 "public/less/gogit.less" "public/css/gogit.min.css"
 
   fixme:
     desc: Show all occurrences of "FIXME"

@@ -8,7 +8,7 @@
 			<div class="ui attached segment">
 				{{template "base/alert" .}}
 
-				<p>{{.i18n.Tr "install.docker_helper" "https://github.com/gogs/gogs/tree/main/docker" | Safe}}</p>
+				<p>{{.i18n.Tr "install.docker_helper" "https://docs.docker.com/get-started/" | Safe}}</p>
 
 				<form class="ui form" action="{{AppSubURL}}/install" method="post">
 					<!-- Dtabase Settings -->
@@ -95,7 +95,7 @@
 					</div>
 					<div class="inline required field">
 						<label for="domain">{{.i18n.Tr "install.domain"}}</label>
-						<input id="domain" name="domain" value="{{.domain}}" placeholder="e.g. try.gogs.io" required>
+						<input id="domain" name="domain" value="{{.domain}}" placeholder="e.g. git.example.com" required>
 						<span class="help">{{.i18n.Tr "install.domain_helper"}}</span>
 					</div>
 					<div class="inline required field">
@@ -116,7 +116,7 @@
 					</div>
 					<div class="inline required field">
 						<label for="app_url">{{.i18n.Tr "install.app_url"}}</label>
-						<input id="app_url" name="app_url" value="{{.app_url}}" placeholder="e.g. https://try.gogs.io" required>
+						<input id="app_url" name="app_url" value="{{.app_url}}" placeholder="e.g. https://git.example.com" required>
 						<span class="help">{{.i18n.Tr "install.app_url_helper"}}</span>
 					</div>
 					<div class="inline required field">
@@ -264,7 +264,7 @@
 <script>
 	// Database type change detection.
 	$("#db_type").change(function () {
-		var sqliteDefault = 'data/gogs.db';
+		var sqliteDefault = 'data/gogit.db';
 
 		var dbType = $(this).val();
 		if (dbType === "SQLite3") {

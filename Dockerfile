@@ -8,7 +8,9 @@ RUN apk --no-cache --no-progress add --virtual \
 WORKDIR /gogs.io/gogs
 COPY . .
 
-RUN ./docker/build/install-task.sh
+RUN tr -d '\r' < docker/build/install-task.sh > /tmp/install-task.sh && \
+    mv /tmp/install-task.sh docker/build/install-task.sh && \
+    sh docker/build/install-task.sh
 RUN TAGS="cert pam" task build
 
 FROM alpine:3.23
@@ -35,7 +37,9 @@ WORKDIR /app/gogs
 COPY docker ./docker
 COPY --from=binarybuilder /gogs.io/gogs/.bin/gogs .
 
-RUN ./docker/build/finalize.sh
+RUN tr -d '\r' < docker/build/finalize.sh > /tmp/finalize.sh && mv /tmp/finalize.sh docker/build/finalize.sh && \
+    tr -d '\r' < docker/start.sh > /tmp/start.sh && mv /tmp/start.sh docker/start.sh && \
+    chmod +x docker/build/finalize.sh docker/start.sh && sh docker/build/finalize.sh
 
 # Configure Docker Container
 VOLUME ["/data", "/backup"]

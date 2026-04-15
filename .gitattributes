@@ -1,3 +1,5 @@
+*.sh text eol=lf
+
 conf/gitignore/** linguist-vendored
 conf/license/** linguist-vendored
 public/assets/** linguist-vendored
